@@ -397,6 +397,25 @@ footer{background:var(--black);border-top:1px solid rgba(163,148,114,.15);paddin
 .video .vl{text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .hero-art .seal{z-index:8;pointer-events:none}
 .video img.hq{transform:scale(1.34)!important}
+
+/* capa desenhada do Diário 1 (vertical) */
+#diario1 .vl{display:none}
+.dcover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9% 8% 8%;
+  background:
+    radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,0) 40%,rgba(0,0,0,.45) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(170deg,#4a2b1d,#3a2216 55%,#2c180f)}
+.dcover .dtop .mono{width:34px;background:rgba(205,191,159,.55)}
+.dcover .pol{position:absolute;background-image:url(https://i.ytimg.com/vi/UlEVB_8WATY/maxresdefault.jpg);background-repeat:no-repeat;
+  border:7px solid #efe6d4;border-bottom-width:20px;box-shadow:0 14px 26px rgba(0,0,0,.55)}
+.dcover .p1{left:12%;top:16%;width:44%;aspect-ratio:250/390;background-size:512% auto;background-position:11.65% 27.3%;transform:rotate(-7deg)}
+.dcover .p2{right:11%;top:24%;width:40%;aspect-ratio:208/240;background-size:615% auto;background-position:27.3% 40.8%;transform:rotate(5deg)}
+.dcover .dk{margin-top:auto;font-family:var(--serif);font-size:clamp(14px,1.35vw,18px);color:#ead9b8;letter-spacing:.04em}
+.dcover .dt{font-family:var(--serif);font-style:italic;font-size:clamp(46px,4.6vw,64px);line-height:1;color:#cbbf98;margin:6px 0 4px}
+.dcover .ds{font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.5vw,21px);color:#e2cfa8}
+.dcover .db{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:15px;color:rgba(205,191,159,.75)}
+#diario1 .play{top:44%}
+#diario1.playing .dcover{display:none}
 </style>
 </head>
 <body class="loading">
@@ -484,7 +503,14 @@ footer{background:var(--black);border-top:1px solid rgba(163,148,114,.15);paddin
       <div class="fade d2">
         <!-- Vídeo do primeiro diário (YouTube). Para trocar, mude o data-yt. -->
         <div class="video vertical reveal-img" id="diario1" data-yt="UlEVB_8WATY" data-title="Primeiro diário de leitura — Jane Eyre" role="button" tabindex="0" aria-label="Assistir ao vídeo do primeiro diário" data-hover>
-          <img src="https://i.ytimg.com/vi/UlEVB_8WATY/maxresdefault.jpg" onload="if(this.naturalWidth<=120&&!this.dataset.f){this.dataset.f=1;this.classList.add('hq');this.src='https://i.ytimg.com/vi/UlEVB_8WATY/hqdefault.jpg'}" onerror="if(!this.dataset.f){this.dataset.f=1;this.classList.add('hq');this.src='https://i.ytimg.com/vi/UlEVB_8WATY/hqdefault.jpg'}" loading="lazy" referrerpolicy="no-referrer" alt="">
+          <div class="dcover" aria-hidden="true">
+            <span class="dtop"><i class="mono"></i></span>
+            <span class="pol p1"></span><span class="pol p2"></span>
+            <span class="dk">Leia Comigo · Jane Eyre</span>
+            <span class="dt">Diário 1</span>
+            <span class="ds">Capítulos 1 ao 7</span>
+            <span class="db">O.Capítulo</span>
+          </div>
           <div class="play"></div>
           <div class="vl"><small>Diário 01</small>Vídeo do Primeiro Diário</div>
         </div>
